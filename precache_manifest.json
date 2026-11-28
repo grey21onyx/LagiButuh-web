@@ -26,8 +26,8 @@
       "urlHashed": true
     },
     {
-      "url": "assets/FontManifest.41f38bb5.json",
-      "hash": "41f38bb5",
+      "url": "assets/FontManifest.8cc13387.json",
+      "hash": "8cc13387",
       "size": 591,
       "urlHashed": true
     },
@@ -74,9 +74,9 @@
       "urlHashed": true
     },
     {
-      "url": "assets/fonts/MaterialIcons-Regular.78384fac.otf",
-      "hash": "78384fac",
-      "size": 41888,
+      "url": "assets/fonts/MaterialIcons-Regular.64913d52.otf",
+      "hash": "64913d52",
+      "size": 43516,
       "urlHashed": true
     },
     {
@@ -219,7 +219,7 @@
     },
     {
       "url": "flutter_bootstrap.js",
-      "hash": "86e666e0",
+      "hash": "e00308f3",
       "size": 25445,
       "urlHashed": false
     },
@@ -267,38 +267,38 @@
     },
     {
       "url": "index.html",
-      "hash": "76862e2b",
+      "hash": "11472620",
       "size": 33812,
       "urlHashed": false
     },
     {
-      "url": "main.dart.14530737.wasm",
-      "hash": "14530737",
-      "size": 4804555,
+      "url": "main.dart.224de18d.js",
+      "hash": "224de18d",
+      "size": 6133743,
       "urlHashed": true
     },
     {
-      "url": "main.dart.9c672d98.wasm.br",
-      "hash": "a26e447c",
-      "size": 1328629,
+      "url": "main.dart.224de18d.js.br",
+      "hash": "296ea264",
+      "size": 1284436,
       "urlHashed": false
     },
     {
-      "url": "main.dart.c708d230.js",
-      "hash": "c708d230",
-      "size": 6025871,
-      "urlHashed": true
-    },
-    {
-      "url": "main.dart.c708d230.js.br",
-      "hash": "9eb7d707",
-      "size": 1260342,
+      "url": "main.dart.6b6ff9d4.wasm.br",
+      "hash": "03823ab9",
+      "size": 1354863,
       "urlHashed": false
     },
     {
-      "url": "main.dart.ed31b2ab.mjs",
-      "hash": "ed31b2ab",
+      "url": "main.dart.aea3fcd5.mjs",
+      "hash": "aea3fcd5",
       "size": 41039,
+      "urlHashed": true
+    },
+    {
+      "url": "main.dart.f7c7132f.wasm",
+      "hash": "f7c7132f",
+      "size": 4901465,
       "urlHashed": true
     },
     {
