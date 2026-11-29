@@ -11,7 +11,7 @@
 
 // v3: entrypoints carry a content hash (`main.dart.<hash>.wasm`).
 const STRATEGY = 'v3';
-const BUILD_ID = '68a70c1061';
+const BUILD_ID = '260d88fdc0';
 const VERSION = `${STRATEGY}-${BUILD_ID}`;
 const SHELL_CACHE = `lagibutuh-shell-${VERSION}`;
 const RUNTIME_CACHE = `lagibutuh-runtime-${VERSION}`;
