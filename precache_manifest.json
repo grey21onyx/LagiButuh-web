@@ -14,27 +14,33 @@
       "urlHashed": false
     },
     {
-      "url": "assets/AssetManifest.62d70950.bin",
-      "hash": "62d70950",
-      "size": 1016,
+      "url": "assets/AssetManifest.40c6c74a.bin",
+      "hash": "40c6c74a",
+      "size": 1382,
       "urlHashed": true
     },
     {
-      "url": "assets/AssetManifest.bin.94533135.json",
-      "hash": "94533135",
-      "size": 1358,
+      "url": "assets/AssetManifest.bin.5eaa5a9a.json",
+      "hash": "5eaa5a9a",
+      "size": 1846,
       "urlHashed": true
     },
     {
-      "url": "assets/FontManifest.d4110d33.json",
-      "hash": "d4110d33",
+      "url": "assets/FontManifest.9ef4fe0a.json",
+      "hash": "9ef4fe0a",
       "size": 591,
       "urlHashed": true
     },
     {
-      "url": "assets/NOTICES.b0cc8864",
-      "hash": "b0cc8864",
-      "size": 1533823,
+      "url": "assets/NOTICES.f9668cac",
+      "hash": "f9668cac",
+      "size": 1535430,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/config/supabase.7a3aca04.json",
+      "hash": "7a3aca04",
+      "size": 145,
       "urlHashed": true
     },
     {
@@ -74,9 +80,9 @@
       "urlHashed": true
     },
     {
-      "url": "assets/fonts/MaterialIcons-Regular.0216d02c.otf",
-      "hash": "0216d02c",
-      "size": 43812,
+      "url": "assets/fonts/MaterialIcons-Regular.4fa278ec.otf",
+      "hash": "4fa278ec",
+      "size": 44916,
       "urlHashed": true
     },
     {
@@ -95,6 +101,18 @@
       "url": "assets/packages/flutter_map/lib/assets/flutter_map_logo.6051ae42.png",
       "hash": "6051ae42",
       "size": 2424,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/packages/flutter_map_vector_tiles/shaders/hillshade.c13ca4ea.frag",
+      "hash": "c13ca4ea",
+      "size": 12083,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/packages/flutter_map_vector_tiles/shaders/hillshade_prepare.9f23249f.frag",
+      "hash": "9f23249f",
+      "size": 2632,
       "urlHashed": true
     },
     {
@@ -219,7 +237,7 @@
     },
     {
       "url": "flutter_bootstrap.js",
-      "hash": "d2e580ff",
+      "hash": "c29927bb",
       "size": 25445,
       "urlHashed": false
     },
@@ -267,38 +285,26 @@
     },
     {
       "url": "index.html",
-      "hash": "ba8ba78d",
+      "hash": "7ebd42fb",
       "size": 33812,
       "urlHashed": false
     },
     {
-      "url": "main.dart.050b7e99.js",
-      "hash": "050b7e99",
-      "size": 6146437,
+      "url": "main.dart.f54ae793.mjs",
+      "hash": "f54ae793",
+      "size": 42407,
       "urlHashed": true
     },
     {
-      "url": "main.dart.224de18d.js.br",
-      "hash": "296ea264",
-      "size": 1284436,
-      "urlHashed": false
-    },
-    {
-      "url": "main.dart.6b6ff9d4.wasm.br",
-      "hash": "03823ab9",
-      "size": 1354863,
-      "urlHashed": false
-    },
-    {
-      "url": "main.dart.aea3fcd5.mjs",
-      "hash": "aea3fcd5",
-      "size": 41039,
+      "url": "main.dart.f8128b59.js",
+      "hash": "f8128b59",
+      "size": 6573972,
       "urlHashed": true
     },
     {
-      "url": "main.dart.ba39e5bd.wasm",
-      "hash": "ba39e5bd",
-      "size": 4913806,
+      "url": "main.dart.f8585902.wasm",
+      "hash": "f8585902",
+      "size": 5382947,
       "urlHashed": true
     },
     {
