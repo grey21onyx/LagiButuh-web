@@ -19,7 +19,7 @@
 // v5: activate keeps the previous build's cache pair for one generation (#30)
 // instead of deleting every non-current cache in one pass.
 const STRATEGY = 'v5';
-const BUILD_ID = 'e3f613b43b';
+const BUILD_ID = 'a98066b7f8';
 const VERSION = `${STRATEGY}-${BUILD_ID}`;
 const SHELL_CACHE = `lagibutuh-shell-${VERSION}`;
 const RUNTIME_CACHE = `lagibutuh-runtime-${VERSION}`;

@@ -14,20 +14,20 @@
       "urlHashed": false
     },
     {
-      "url": "assets/AssetManifest.198ed99d.bin",
-      "hash": "198ed99d",
-      "size": 1382,
+      "url": "assets/AssetManifest.bin.0c369a08.json",
+      "hash": "0c369a08",
+      "size": 2662,
       "urlHashed": true
     },
     {
-      "url": "assets/AssetManifest.bin.d0960abd.json",
-      "hash": "d0960abd",
-      "size": 1846,
+      "url": "assets/AssetManifest.c4dd2efa.bin",
+      "hash": "c4dd2efa",
+      "size": 1994,
       "urlHashed": true
     },
     {
-      "url": "assets/FontManifest.a4543b53.json",
-      "hash": "a4543b53",
+      "url": "assets/FontManifest.7a16ee8f.json",
+      "hash": "7a16ee8f",
       "size": 591,
       "urlHashed": true
     },
@@ -74,15 +74,57 @@
       "urlHashed": true
     },
     {
+      "url": "assets/assets/icons/brand_dots_ribbon.5f1795c7.svg",
+      "hash": "5f1795c7",
+      "size": 62063,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/icons/brand_dots_spark.db122600.svg",
+      "hash": "db122600",
+      "size": 92120,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/icons/brand_dots_sweep.e2b0d507.svg",
+      "hash": "e2b0d507",
+      "size": 62010,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/icons/brand_header_box.2a91a7ae.svg",
+      "hash": "2a91a7ae",
+      "size": 35586,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/icons/brand_header_shop.bd9d9148.svg",
+      "hash": "bd9d9148",
+      "size": 4402,
+      "urlHashed": true
+    },
+    {
       "url": "assets/assets/icons/brand_logo.4f450f84.svg",
       "hash": "4f450f84",
       "size": 12393,
       "urlHashed": true
     },
     {
-      "url": "assets/fonts/MaterialIcons-Regular.e19e3371.otf",
-      "hash": "e19e3371",
-      "size": 45704,
+      "url": "assets/assets/icons/brand_spark.0a3d0ab4.png",
+      "hash": "0a3d0ab4",
+      "size": 65423,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/icons/brand_star.95e90955.svg",
+      "hash": "95e90955",
+      "size": 729,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/fonts/MaterialIcons-Regular.261d74cd.otf",
+      "hash": "261d74cd",
+      "size": 45748,
       "urlHashed": true
     },
     {
@@ -243,7 +285,7 @@
     },
     {
       "url": "flutter_bootstrap.js",
-      "hash": "9bf832c6",
+      "hash": "e49461e0",
       "size": 25745,
       "urlHashed": false
     },
@@ -291,39 +333,39 @@
     },
     {
       "url": "index.html",
-      "hash": "34fb72b7",
+      "hash": "bf9c8d05",
       "size": 34422,
       "urlHashed": false
     },
     {
-      "url": "main.dart.637c9551.wasm",
-      "hash": "637c9551",
-      "size": 6851334,
+      "url": "main.dart.3fbb80cb.wasm",
+      "hash": "3fbb80cb",
+      "size": 6954271,
       "urlHashed": true
     },
     {
-      "url": "main.dart.8bc1eeb5.js",
-      "hash": "8bc1eeb5",
-      "size": 8269931,
+      "url": "main.dart.3fbb80cb.wasm.br",
+      "hash": "d953527e",
+      "size": 1880304,
+      "urlHashed": false
+    },
+    {
+      "url": "main.dart.5b7e7b61.js",
+      "hash": "5b7e7b61",
+      "size": 8309902,
       "urlHashed": true
+    },
+    {
+      "url": "main.dart.5b7e7b61.js.br",
+      "hash": "07d4054d",
+      "size": 1704817,
+      "urlHashed": false
     },
     {
       "url": "main.dart.bf1157e2.mjs",
       "hash": "bf1157e2",
       "size": 57686,
       "urlHashed": true
-    },
-    {
-      "url": "main.dart.d2cef879.js.br",
-      "hash": "7d31deb4",
-      "size": 1695200,
-      "urlHashed": false
-    },
-    {
-      "url": "main.dart.f815725c.wasm.br",
-      "hash": "8ca77846",
-      "size": 1869879,
-      "urlHashed": false
     },
     {
       "url": "manifest.json",
