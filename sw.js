@@ -3,14 +3,23 @@
 // Bump STRATEGY whenever the caching strategy changes. BUILD_ID is stamped per
 // deploy by tool/stamp_web_build.mjs, so every build installs a new worker —
 // that is what raises the in-app "update available" banner while the old one
-// keeps serving the open page. activate() drops every lagibutuh-* cache that
-// is not part of the new pair. The worker lives at <base>/sw.js, so its scope —
-// and BASE below — follows the deployed sub-path (e.g. /LagiButuh/ on GitHub
-// Pages) without hard-coding it.
+// keeps serving the open page. activate() prunes lagibutuh-* caches down to
+// the new pair plus the immediately previous build's pair (one generation of
+// retention, #30): an open tab on build N keeps fetching build-N chunks while
+// build N+1 activates underneath it, and deleting that generation eagerly
+// turns such a fetch into a 404. The retained pair is the price of one extra
+// activation cycle of disk (the runtime cache holds the ~16 MB engine); it is
+// dropped when the generation after next activates. The worker lives at
+// <base>/sw.js, so its scope — and BASE below — follows the deployed sub-path
+// (e.g. /LagiButuh/ on GitHub Pages) without hard-coding it.
 'use strict';
 
-const STRATEGY = 'v2';
-const BUILD_ID = '5ef8108e88';
+// v4: the shell list comes from web/precache_manifest.json, so a new shell
+// asset no longer needs an edit to this file.
+// v5: activate keeps the previous build's cache pair for one generation (#30)
+// instead of deleting every non-current cache in one pass.
+const STRATEGY = 'v5';
+const BUILD_ID = 'e3f613b43b';
 const VERSION = `${STRATEGY}-${BUILD_ID}`;
 const SHELL_CACHE = `lagibutuh-shell-${VERSION}`;
 const RUNTIME_CACHE = `lagibutuh-runtime-${VERSION}`;
@@ -18,22 +27,27 @@ const CACHE_PREFIX = 'lagibutuh-';
 const BASE = new URL(self.registration.scope).pathname;
 
 // Small shell, cached as one unit.
+//
+// The list itself lives in web/precache_manifest.json: tool/stamp_web_build.mjs
+// substitutes it for the marker below at build time, and fails the build when a
+// listed file is missing from the output — one `addAll` with a 404 rejects the
+// whole install, which is how an offline visit ends up with no shell at all.
+// These two are pinned here instead, because the build produces them rather than
+// the source tree: version.json is written per deploy, and badge-96.png is the
+// status-bar icon a worker-displayed notification needs — without it precached,
+// an offline notification falls back to a bare square.
 const SHELL_URLS = [
   BASE,
   `${BASE}index.html`,
-  // The loader itself. Network-first for these would put a round trip in front
-  // of the engine download and leave an offline visit with no bootstrapper at
-  // all; they change only when the build does, and the shell cache is versioned
-  // by BUILD_ID.
   `${BASE}flutter_bootstrap.js`,
   `${BASE}flutter.js`,
-  `${BASE}version.json`,
+  `${BASE}sqlite3.wasm`,
+  `${BASE}drift_worker.js`,
   `${BASE}manifest.json`,
   `${BASE}favicon.png`,
   `${BASE}icons/Icon-192.png`,
   `${BASE}icons/Icon-512.png`,
-  // The status-bar badge a worker-displayed notification needs; without it
-  // precached an offline notification falls back to a bare square.
+  `${BASE}version.json`,
   `${BASE}icons/badge-96.png`,
 ];
 
@@ -49,7 +63,7 @@ const IMMUTABLE_ASSET = /\.(png|jpe?g|gif|svg|webp|ico|woff2?|ttf|otf)$/i;
 // warm boot as slow as a cold one. `.symbols` files are build tooling, never
 // fetched by the app, and must not be pulled into the cache.
 const ENGINE_ASSET =
-  /(?:^|\/)(?:flutter_bootstrap\.js|flutter\.js|version\.json|main\.dart\.(?:js|wasm|mjs)|canvaskit\/[^/]+)$/;
+  /(?:^|\/)(?:flutter_bootstrap\.js|flutter\.js|version\.json|main\.dart\.(?:[0-9a-f]{8}\.)?(?:js|wasm|mjs)|canvaskit\/[^/]+)$/;
 const SYMBOLS_ASSET = /\.symbols$/;
 
 self.addEventListener('install', (event) => {
@@ -100,12 +114,41 @@ self.addEventListener('notificationclick', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     (async () => {
-      const keep = new Set([SHELL_CACHE, RUNTIME_CACHE]);
-      const keys = await caches.keys();
+      // Keep this build's pair plus the immediately previous build's pair
+      // (one generation, #30). Cache names embed the build id, which is a
+      // content hash — lexical order says nothing about recency, so
+      // generations are ordered by Cache Storage's own insertion order
+      // (caches.keys() returns oldest first): this build's pair was created
+      // at install, after every previous generation. Keep the newest two
+      // generations (current + previous) and delete the rest, all deletions
+      // still before clients.claim() below.
+      const keys = (await caches.keys()).filter((key) =>
+        key.startsWith(CACHE_PREFIX),
+      );
+      const generations = [];
+      const seen = new Set();
+      for (const key of keys) {
+        // lagibutuh-shell-<version> / lagibutuh-runtime-<version>: the
+        // version is everything after the first '-' past the prefix.
+        const kind = key.slice(CACHE_PREFIX.length).split('-', 1)[0];
+        const version = key.slice(CACHE_PREFIX.length + kind.length + 1);
+        if (!seen.has(version)) {
+          seen.add(version);
+          generations.push(version);
+        }
+      }
+      const keepVersions = new Set(generations.slice(-2));
+      keepVersions.add(VERSION);
+      const keep = new Set(
+        keys.filter((key) => {
+          const kind = key.slice(CACHE_PREFIX.length).split('-', 1)[0];
+          return keepVersions.has(
+            key.slice(CACHE_PREFIX.length + kind.length + 1),
+          );
+        }),
+      );
       await Promise.all(
-        keys
-          .filter((key) => key.startsWith(CACHE_PREFIX) && !keep.has(key))
-          .map((key) => caches.delete(key)),
+        keys.filter((key) => !keep.has(key)).map((key) => caches.delete(key)),
       );
       await self.clients.claim();
     })(),
